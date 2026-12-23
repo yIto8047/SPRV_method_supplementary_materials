@@ -1,0 +1,8 @@
+﻿Asset,Asset_class,Asset_Class_Coef,Applied_as_Ci_at,Scenarios,Steps
+DeskTop OnPremise,業務端末・一般端末,1.35,D の S2,D,1
+VDI AuthServer,認証基盤・中間サーバ・業務サーバ,1.5,B の S2・S3、D の S3,BD,"1,2"
+VDI Server,認証基盤・中間サーバ・業務サーバ,1.5,B・D の S4,BD,3
+Update server OnCloud,認証基盤・中間サーバ・業務サーバ,1.5,A・C の S3,AC,2
+Business Server OnCloud,認証基盤・中間サーバ・業務サーバ,1.5,A・C の S4（B・D では S4 の標的のため適用なし）,ABCD,"3,4"
+Management Console for Business Server OnCloud,管理コンソール・クラウド基盤,2.0,A・C の S2,AC,1
+Proxy server OnCloud,（分類しない）,,適用なし（S4 の標的にのみ現れる）,AC,4
