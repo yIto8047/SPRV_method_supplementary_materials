@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""4.4.3 節・表 12 の再現: 手続(a) で残存リスクの観点から定めた 3 テクニックの d_i に対する R_sum の感度.
+"""4.4.3 節・表 12 の再現: 手続(a) の二次（人手判定）で d_i = 3 とした 3 テクニックの d_i に対する R_sum の感度.
 
-T1190, T1566.002, T1578.002 の d_i を 3（本研究）, 4, 5（充足の観点のみ）
+T1190, T1566.002, T1578.002 の d_i を 3（本研究）, 4, 5（一次の機械判定のみ）
 としたときの R_sum とシナリオ順位を, SPRV/SPRV_LG_LONG_scenario{A,B,C,D}.xlsx から再計算する.
 使い方: python scripts/sensitivity_di_adjust.py   （リポジトリ直下で実行）
 """
@@ -45,7 +45,7 @@ def rsum(trees, d_adj):
 def main():
     data = {sc: load(sc) for sc in "ABCD"}
     lines = ["d_i_of_3_techniques,A,B,C,D,ranking"]
-    for d_adj, label in ((5, "5 (coverage only)"), (4, "4"), (3, "3 (this study)")):
+    for d_adj, label in ((5, "5 (machine screening only)"), (4, "4"), (3, "3 (this study)")):
         res = {sc: rsum(data[sc], d_adj) for sc in "ABCD"}
         rank = " > ".join(sorted(res, key=lambda k: -res[k]))
         lines.append(f"{label}," + ",".join(f"{res[sc]:.6f}" for sc in "ABCD") + f",{rank}")
